@@ -35,11 +35,11 @@
     "require-dev": {
         "friendsofphp/php-cs-fixer": "^3.95",
         "infection/infection": "^0.29.8 || ^0.35.8",
+        "phpstan/phpstan": "^2.4",
         "phpunit/phpunit": "^10.5.47",
         "rector/rector": "^2.1",
         "shipmonk/composer-dependency-analyser": "^1.8",
         "spatie/phpunit-watcher": "^1.24",
-        "vimeo/psalm": "^5.26.1 || ^6.12",
         "yiisoft/aliases": "^3.0",
         "yiisoft/code-style": "^1.1",
         "yiisoft/di": "^1.4"
@@ -74,6 +74,7 @@
     "scripts": {
         "cs-fix": "php-cs-fixer fix",
         "dependency-analyser": "composer-dependency-analyser",
+        "phpstan": "phpstan",
         "rector": "rector",
         "test": "phpunit --testdox --no-interaction",
         "test-watch": "phpunit-watcher watch"

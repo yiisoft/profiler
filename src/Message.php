@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Yiisoft\Profiler;
 
-use Psr\Log\InvalidArgumentException;
 use Psr\Log\LoggerTrait;
 use Psr\Log\LogLevel;
 
@@ -16,14 +15,12 @@ final class Message
     /**
      * @param string $level Message level.
      * @param string $token Message token.
-     * @param array $context Message context with a following keys:
+     * @param array<string, mixed> $context Message context with a following keys:
      *
      * - category: string, message category.
      * - memory: int, memory usage in bytes, obtained by `memory_get_usage()`.
      * - time: float, message timestamp obtained by microtime(true).
      * - trace: array, debug backtrace, contains the application code call stacks.
-     *
-     * @throws InvalidArgumentException for invalid log message level.
      *
      * @see LoggerTrait::log()
      * @see LogLevel
@@ -62,7 +59,7 @@ final class Message
      * @param string|null $name The context parameter name.
      * @param mixed $default If the context parameter does not exist, the `$default` will be returned.
      *
-     * @psalm-return ($name is null ? array : mixed|null)
+     * @return ($name is null ? array<string, mixed> : mixed)
      */
     public function context(?string $name = null, mixed $default = null): mixed
     {
@@ -70,7 +67,6 @@ final class Message
             return $this->context;
         }
 
-        /** @var array<array-key, mixed> */
         return $this->context[$name] ?? $default;
     }
 }

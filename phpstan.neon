@@ -1,0 +1,10 @@
+parameters:
+    level: max
+    paths:
+        - src
+    treatPhpDocTypesAsCertain: false
+    ignoreErrors:
+        # The trait is part of the public API and is used by consumers, not by the package itself.
+        -
+            identifier: trait.unused
+            path: src/ProfilerAwareTrait.php

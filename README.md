@@ -12,7 +12,6 @@
 [![Code Coverage](https://codecov.io/gh/yiisoft/profiler/branch/master/graph/badge.svg)](https://codecov.io/gh/yiisoft/profiler)
 [![Mutation testing badge](https://img.shields.io/endpoint?style=flat&url=https%3A%2F%2Fbadge-api.stryker-mutator.io%2Fgithub.com%2Fyiisoft%2Fprofiler%2Fmaster)](https://dashboard.stryker-mutator.io/reports/github.com/yiisoft/profiler/master)
 [![static analysis](https://github.com/yiisoft/profiler/workflows/static%20analysis/badge.svg)](https://github.com/yiisoft/profiler/actions?query=workflow%3A%22static+analysis%22)
-[![type-coverage](https://shepherd.dev/github/yiisoft/profiler/coverage.svg)](https://shepherd.dev/github/yiisoft/profiler)
 
 The package provides an ability to record performance profiles.
 
