@@ -1,5 +1,9 @@
 # Yii Profiler Change Log
 
+## 3.1.1 under development
+
+- no changes in this release.
+
 ## 3.1.0 December 18, 2026
 
 - Chg #84, #98: Change PHP constraint in composer.json to `8.1 - 8.6` (@vjik, @dyaskur)
