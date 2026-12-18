@@ -2,9 +2,5 @@ parameters:
     level: max
     paths:
         - src
+        - tests/PhpStanTraitHelper.php
     treatPhpDocTypesAsCertain: false
-    ignoreErrors:
-        # The trait is part of the public API and is used by consumers, not by the package itself.
-        -
-            identifier: trait.unused
-            path: src/ProfilerAwareTrait.php

@@ -54,7 +54,7 @@ final class Profiler implements ProfilerInterface
      * Initializes the profiler by registering {@see flush()} as a shutdown function.
      *
      * @param LoggerInterface $logger Logger to use.
-     * @param array<array-key, mixed> $targets Profiling targets to use.
+     * @param TargetInterface[] $targets Profiling targets to use.
      */
     public function __construct(
         private readonly LoggerInterface $logger,
@@ -106,7 +106,7 @@ final class Profiler implements ProfilerInterface
     }
 
     /**
-     * @param array<string, mixed> $context Message context.
+     * @param mixed[] $context Message context.
      */
     public function begin(string $token, array $context = []): void
     {
@@ -135,7 +135,7 @@ final class Profiler implements ProfilerInterface
     }
 
     /**
-     * @param array<string, mixed> $context Message context.
+     * @param mixed[] $context Message context.
      */
     public function end(string $token, array $context = []): void
     {
@@ -181,14 +181,7 @@ final class Profiler implements ProfilerInterface
                 'endMemory' => memory_get_usage(),
             ],
         );
-        /**
-         * @var array<string, mixed>&array{
-         *       beginTime: float,
-         *       endTime: float,
-         *       beginMemory: int,
-         *       endMemory: int,
-         *     } $context
-         */
+        /** @var array{beginTime: float, endTime: float, beginMemory: int, endMemory: int, ...} $context */
 
         $context['duration'] = $context['endTime'] - $context['beginTime'];
         $context['memoryDiff'] = $context['endMemory'] - $context['beginMemory'];
@@ -225,7 +218,9 @@ final class Profiler implements ProfilerInterface
     }
 
     /**
-     * @param array<array-key, mixed> $targets Profiling targets supplied for validation.
+     * @param mixed[] $targets Profiling targets.
+     *
+     * @phpstan-assert TargetInterface[] $targets
      */
     private function setTargets(array $targets): void
     {
@@ -242,7 +237,6 @@ final class Profiler implements ProfilerInterface
             }
         }
 
-        /** @var TargetInterface[] $targets */
         $this->targets = $targets;
     }
 
@@ -259,7 +253,7 @@ final class Profiler implements ProfilerInterface
     }
 
     /**
-     * @param array<string,list<Message>> $categoryMessages
+     * @param array<string, list<Message>> $categoryMessages
      */
     private function logCategoryMessages(string $category, array $categoryMessages): void
     {
@@ -279,7 +273,7 @@ final class Profiler implements ProfilerInterface
     }
 
     /**
-     * @param array<string, mixed> $context Message context.
+     * @param mixed[] $context Message context.
      */
     private function getCategoryFromContext(array $context): string
     {

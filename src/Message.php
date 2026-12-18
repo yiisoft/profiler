@@ -15,7 +15,7 @@ final class Message
     /**
      * @param string $level Message level.
      * @param string $token Message token.
-     * @param array<string, mixed> $context Message context with a following keys:
+     * @param mixed[] $context Message context with a following keys:
      *
      * - category: string, message category.
      * - memory: int, memory usage in bytes, obtained by `memory_get_usage()`.
@@ -59,7 +59,7 @@ final class Message
      * @param string|null $name The context parameter name.
      * @param mixed $default If the context parameter does not exist, the `$default` will be returned.
      *
-     * @return ($name is null ? array<string, mixed> : mixed)
+     * @return ($name is null ? mixed[] : mixed)
      */
     public function context(?string $name = null, mixed $default = null): mixed
     {

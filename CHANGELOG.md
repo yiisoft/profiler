@@ -2,10 +2,9 @@
 
 ## 3.0.1 under development
 
-- Chg #97: Replace Psalm with PHPStan (@dyaskur)
-- Enh #98: Add PHP 8.6 support (@dyaskur)
+- Chg #97: Replace Psalm with PHPStan (@dyaskur, @vjik)
 - Bug #81: Fix the nullable parameter declarations for compatibility with PHP 8.4 (@tomaszkane)
-- Chg #84: Change PHP constraint in composer.json to `8.1 - 8.4` (@vjik)
+- Chg #84, #98: Change PHP constraint in composer.json to `8.1 - 8.6` (@vjik, @dyaskur)
 - Enh #90: Explicitly import functions in "use" section (@vjik)
 - Enh #84: Raise the minimum version of PHP to 8.1 and refactor (@vjik)
 

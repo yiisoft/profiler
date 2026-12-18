@@ -5,6 +5,7 @@ on:
     paths: &paths
       - 'config/**'
       - 'src/**'
+      - 'tests/PhpStanTraitHelper.php'
       - 'phpstan.neon'
       - 'composer.json'
       - '.github/workflows/static.yml'
