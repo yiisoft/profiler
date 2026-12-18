@@ -106,7 +106,7 @@ final class Profiler implements ProfilerInterface
     }
 
     /**
-     * @param array<string, mixed> $context Message context.
+     * @param mixed[] $context Message context.
      */
     public function begin(string $token, array $context = []): void
     {
@@ -135,7 +135,7 @@ final class Profiler implements ProfilerInterface
     }
 
     /**
-     * @param array<string, mixed> $context Message context.
+     * @param mixed[] $context Message context.
      */
     public function end(string $token, array $context = []): void
     {
@@ -181,14 +181,7 @@ final class Profiler implements ProfilerInterface
                 'endMemory' => memory_get_usage(),
             ],
         );
-        /**
-         * @var array<string, mixed>&array{
-         *       beginTime: float,
-         *       endTime: float,
-         *       beginMemory: int,
-         *       endMemory: int,
-         *     } $context
-         */
+        /** @var array{beginTime: float, endTime: float, beginMemory: int, endMemory: int, ...} $context */
 
         $context['duration'] = $context['endTime'] - $context['beginTime'];
         $context['memoryDiff'] = $context['endMemory'] - $context['beginMemory'];
@@ -280,7 +273,7 @@ final class Profiler implements ProfilerInterface
     }
 
     /**
-     * @param array<string, mixed> $context Message context.
+     * @param mixed[] $context Message context.
      */
     private function getCategoryFromContext(array $context): string
     {
