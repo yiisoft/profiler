@@ -76,7 +76,7 @@ abstract class AbstractTarget implements TargetInterface
      *
      * @see WildcardPattern
      *
-     * @return $this
+     * @return static
      */
     public function include(array $include): self
     {
@@ -94,7 +94,7 @@ abstract class AbstractTarget implements TargetInterface
      * match those categories sharing the same common prefix. For example, 'Yiisoft\Db\**' will match
      * categories starting with 'Yiisoft\Db\', such as `Yiisoft\Db\Connection`.
      *
-     * @return $this
+     * @return static
      */
     public function exclude(array $exclude): self
     {

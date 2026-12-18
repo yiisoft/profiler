@@ -34,9 +34,8 @@ final class Profiler implements ProfilerInterface
     private array $messages = [];
 
     /**
-     * @var array Pending profiling messages, e.g. the ones which have begun but not ended yet.
-     *
-     * @psalm-var array<string, array<string, non-empty-list<Message>>>
+     * @var array<string, array<string, list<Message>>> Pending profiling messages, e.g. the ones which have
+     * begun but not ended yet.
      */
     private array $pendingMessages = [];
 
@@ -55,7 +54,7 @@ final class Profiler implements ProfilerInterface
      * Initializes the profiler by registering {@see flush()} as a shutdown function.
      *
      * @param LoggerInterface $logger Logger to use.
-     * @param array $targets Profiling targets to use.
+     * @param TargetInterface[] $targets Profiling targets to use.
      */
     public function __construct(
         private readonly LoggerInterface $logger,
@@ -68,7 +67,7 @@ final class Profiler implements ProfilerInterface
     /**
      * Enable or disable profiler.
      *
-     * @return $this
+     * @return static
      */
     public function enable(bool $value = true): self
     {
@@ -106,6 +105,9 @@ final class Profiler implements ProfilerInterface
         return $this->targets;
     }
 
+    /**
+     * @param mixed[] $context Message context.
+     */
     public function begin(string $token, array $context = []): void
     {
         if (!$this->enabled) {
@@ -132,6 +134,9 @@ final class Profiler implements ProfilerInterface
         $this->nestedLevel++;
     }
 
+    /**
+     * @param mixed[] $context Message context.
+     */
     public function end(string $token, array $context = []): void
     {
         if (!$this->enabled) {
@@ -152,11 +157,6 @@ final class Profiler implements ProfilerInterface
         }
 
         $message = array_pop($this->pendingMessages[$category][$token]);
-        /**
-         * @psalm-suppress TypeDoesNotContainType, DocblockTypeContradiction
-         *
-         * @link https://github.com/vimeo/psalm/issues/7376
-         */
         if (empty($this->pendingMessages[$category][$token])) {
             unset($this->pendingMessages[$category][$token]);
 
@@ -181,14 +181,7 @@ final class Profiler implements ProfilerInterface
                 'endMemory' => memory_get_usage(),
             ],
         );
-        /**
-         * @psalm-var array&array{
-         *       beginTime: float,
-         *       endTime: float,
-         *       beginMemory: int,
-         *       endMemory: int,
-         *     } $context
-         */
+        /** @var array{beginTime: float, endTime: float, beginMemory: int, endMemory: int, ...} $context */
 
         $context['duration'] = $context['endTime'] - $context['beginTime'];
         $context['memoryDiff'] = $context['endMemory'] - $context['beginMemory'];
@@ -225,8 +218,9 @@ final class Profiler implements ProfilerInterface
     }
 
     /**
-     * @param array $targets Profiling targets. Each array element represents
-     * a single {@see TargetInterface} instance.
+     * @param mixed[] $targets Profiling targets.
+     *
+     * @phpstan-assert TargetInterface[] $targets
      */
     private function setTargets(array $targets): void
     {
@@ -243,7 +237,6 @@ final class Profiler implements ProfilerInterface
             }
         }
 
-        /** @var TargetInterface[] $targets */
         $this->targets = $targets;
     }
 
@@ -260,7 +253,7 @@ final class Profiler implements ProfilerInterface
     }
 
     /**
-     * @psalm-param array<string,list<Message>> $categoryMessages
+     * @param array<string, list<Message>> $categoryMessages
      */
     private function logCategoryMessages(string $category, array $categoryMessages): void
     {
@@ -279,6 +272,9 @@ final class Profiler implements ProfilerInterface
         }
     }
 
+    /**
+     * @param mixed[] $context Message context.
+     */
     private function getCategoryFromContext(array $context): string
     {
         if (!array_key_exists('category', $context)) {

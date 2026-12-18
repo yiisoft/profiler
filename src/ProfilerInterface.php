@@ -16,7 +16,7 @@ interface ProfilerInterface
      * The begin- and end- calls must also be properly nested.
      *
      * @param string $token Token for the code block.
-     * @param array $context The context data of this profile block.
+     * @param mixed[] $context The context data of this profile block.
      */
     public function begin(string $token, array $context = []): void;
 
@@ -26,7 +26,7 @@ interface ProfilerInterface
      * This has to be matched with a previous call to {@see begin()} with the same category name.
      *
      * @param string $token Token for the code block.
-     * @param array $context The context data of this profile block.
+     * @param mixed[] $context The context data of this profile block.
      *
      * {@see begin()}
      */
