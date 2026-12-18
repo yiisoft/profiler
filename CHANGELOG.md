@@ -1,12 +1,12 @@
 # Yii Profiler Change Log
 
-## 3.0.1 under development
+## 3.1.0 December 18, 2026
 
-- Chg #97: Replace Psalm with PHPStan (@dyaskur, @vjik)
-- Bug #81: Fix the nullable parameter declarations for compatibility with PHP 8.4 (@tomaszkane)
 - Chg #84, #98: Change PHP constraint in composer.json to `8.1 - 8.6` (@vjik, @dyaskur)
-- Enh #90: Explicitly import functions in "use" section (@vjik)
+- Chg #97: Replace Psalm with PHPStan (@dyaskur, @vjik)
 - Enh #84: Raise the minimum version of PHP to 8.1 and refactor (@vjik)
+- Enh #90: Explicitly import functions in "use" section (@vjik)
+- Bug #81: Fix the nullable parameter declarations for compatibility with PHP 8.4 (@tomaszkane)
 
 ## 3.0.0 February 15, 2023
 
