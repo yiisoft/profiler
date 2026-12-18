@@ -54,7 +54,7 @@ final class Profiler implements ProfilerInterface
      * Initializes the profiler by registering {@see flush()} as a shutdown function.
      *
      * @param LoggerInterface $logger Logger to use.
-     * @param array<array-key, mixed> $targets Profiling targets to use.
+     * @param TargetInterface[] $targets Profiling targets to use.
      */
     public function __construct(
         private readonly LoggerInterface $logger,
@@ -225,7 +225,9 @@ final class Profiler implements ProfilerInterface
     }
 
     /**
-     * @param array<array-key, mixed> $targets Profiling targets supplied for validation.
+     * @param mixed[] $targets Profiling targets.
+     *
+     * @phpstan-assert TargetInterface[] $targets
      */
     private function setTargets(array $targets): void
     {
@@ -242,7 +244,6 @@ final class Profiler implements ProfilerInterface
             }
         }
 
-        /** @var TargetInterface[] $targets */
         $this->targets = $targets;
     }
 
@@ -259,7 +260,7 @@ final class Profiler implements ProfilerInterface
     }
 
     /**
-     * @param array<string,list<Message>> $categoryMessages
+     * @param array<string, list<Message>> $categoryMessages
      */
     private function logCategoryMessages(string $category, array $categoryMessages): void
     {

@@ -93,14 +93,7 @@ final class FileTarget extends AbstractTarget
      */
     private function formatMessage(Message $message): string
     {
-        /** @var float $beginTime */
-        $beginTime = $message->context('beginTime');
-        /** @var float $duration */
-        $duration = $message->context('duration');
-        /** @var int $memoryDiff */
-        $memoryDiff = $message->context('memoryDiff');
-
-        return date('Y-m-d H:i:s', (int) $beginTime)
-            . " [{$duration} ms][{$memoryDiff} B][{$message->level()}] {$message->token()}";
+        return date('Y-m-d H:i:s', (int) $message->context('beginTime')) // @phpstan-ignore cast.int
+            . " [{$message->context('duration')} ms][{$message->context('memoryDiff')} B][{$message->level()}] {$message->token()}"; // @phpstan-ignore encapsedStringPart.nonString, encapsedStringPart.nonString
     }
 }
